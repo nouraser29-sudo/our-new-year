@@ -1,0 +1,504 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: radial-gradient(ellipse at bottom, #29204c, #10152f 65%, #070b20);
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* الخلفية */
+
+.stars-background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#b8caff 1px, transparent 1px);
+    background-size: 90px 90px, 130px 130px;
+    opacity: 0.4;
+    animation: backgroundMove 40s linear infinite;
+}
+
+@keyframes backgroundMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-90px);
+    }
+}
+
+/* الشاشات الأصلية */
+
+.login-container,
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 2;
+}
+
+.login-container::before {
+    content: "";
+    position: absolute;
+    width: 90%;
+    max-width: 500px;
+    height: 430px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px rgba(130, 120, 255, 0.15);
+    z-index: -1;
+}
+
+.intro-content {
+    width: 90%;
+    max-width: 500px;
+    padding: 35px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+}
+
+.moon-icon,
+.intro-moon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 27px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #d4d7f5;
+    line-height: 1.8;
+}
+
+input {
+    width: 90%;
+    max-width: 400px;
+    padding: 15px;
+    margin: 25px 0 15px;
+    border-radius: 12px;
+    border: 1px solid #aaa5ff;
+    outline: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-align: center;
+    font-size: 18px;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(135deg, #7771e8, #bd83d9);
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 20px #9c8cff;
+}
+
+/* شاشة السماء */
+
+.sky-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sky-screen h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.counter {
+    font-size: 19px;
+    color: #f5dca0;
+    margin-bottom: 5px;
+    text-shadow: 0 0 12px #f5dca0;
+}
+
+/* منطقة الأنيميشن */
+
+.scene-container {
+    position: relative;
+    width: min(90vw, 600px);
+    height: min(65vh, 500px);
+    min-height: 300px;
+    margin: 10px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* النجوم */
+
+.stars-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform 1.5s ease, opacity 1.5s ease;
+}
+
+.heart-svg,
+.connecting-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.heart-svg {
+    opacity: 0;
+}
+
+.connecting-svg {
+    z-index: 2;
+}
+
+#connectingPath {
+    fill: none;
+    stroke: #ffe7a0;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 5px #fff0a6);
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    transition: stroke 2s ease, filter 2s ease;
+}
+
+.connecting-svg.draw #connectingPath {
+    animation: drawHeart 2.5s ease forwards;
+}
+
+@keyframes drawHeart {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* النجمة ورقمها */
+
+.star {
+    position: absolute;
+    z-index: 3;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        left 2.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+        top 2.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+        opacity 1s ease;
+
+    animation: starFloat 2.5s ease-in-out infinite alternate;
+}
+
+.star-symbol {
+    font-size: 35px;
+    filter: drop-shadow(0 0 9px #fff5a6);
+    transition: filter 2s ease;
+}
+
+.star-number {
+    position: absolute;
+    top: -7px;
+    right: -9px;
+
+    width: 17px;
+    height: 17px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: rgba(20, 18, 55, 0.9);
+    border: 1px solid rgba(255, 231, 160, 0.8);
+
+    color: #fff2bd;
+    font-size: 10px;
+    font-weight: bold;
+
+    box-shadow: 0 0 6px rgba(255, 231, 160, 0.5);
+}
+
+@keyframes starFloat {
+    from {
+        margin-top: -5px;
+    }
+
+    to {
+        margin-top: 5px;
+    }
+}
+
+/* تحول القلب إلى اللون الأحمر */
+
+.stars-container.heart-red #connectingPath {
+    stroke: #ff1744;
+    filter: drop-shadow(0 0 8px #ff1744);
+}
+
+.stars-container.heart-red .star-symbol {
+    filter:
+        drop-shadow(0 0 8px #ff1744)
+        drop-shadow(0 0 15px #ff1744);
+}
+
+.stars-container.heart-red .star-number {
+    border-color: #ff718e;
+    color: white;
+    box-shadow: 0 0 8px #ff1744;
+}
+
+/* الانتقال داخل القلب */
+
+.stars-container.zoom-heart {
+    transform: scale(3.5);
+    opacity: 0;
+}
+
+/* القمر */
+
+.full-moon {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    top: 50%;
+
+    width: min(65vw, 300px);
+    aspect-ratio: 1 / 1;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle at 35% 30%, transparent 0 5%, rgba(100, 100, 100, 0.2) 6% 9%, transparent 10%),
+        radial-gradient(circle at 65% 65%, rgba(100, 100, 100, 0.25) 0 7%, transparent 8%),
+        radial-gradient(circle at 30% 70%, rgba(120, 120, 120, 0.18) 0 5%, transparent 6%),
+        radial-gradient(circle at 70% 25%, rgba(100, 100, 100, 0.2) 0 4%, transparent 5%),
+        radial-gradient(circle at 40% 45%, #f9f5e9, #d8d5c9 55%, #aaa99f 85%);
+
+    box-shadow:
+        0 0 35px rgba(255, 255, 230, 0.5),
+        0 0 90px rgba(220, 225, 255, 0.3),
+        inset -20px -15px 35px rgba(60, 60, 70, 0.25);
+
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+
+    transition:
+        opacity 2s ease,
+        transform 2.5s ease;
+}
+
+.full-moon.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.crater {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(120, 120, 120, 0.18);
+    box-shadow: inset 3px 3px 7px rgba(70, 70, 70, 0.2);
+}
+
+.crater-one {
+    width: 18%;
+    height: 18%;
+    top: 22%;
+    left: 25%;
+}
+
+.crater-two {
+    width: 12%;
+    height: 12%;
+    top: 55%;
+    left: 65%;
+}
+
+.crater-three {
+    width: 9%;
+    height: 9%;
+    top: 35%;
+    left: 65%;
+}
+
+.crater-four {
+    width: 15%;
+    height: 15%;
+    top: 70%;
+    left: 30%;
+}
+
+.crater-five {
+    width: 7%;
+    height: 7%;
+    top: 18%;
+    left: 58%;
+}
+
+/* رسالة القمر */
+
+.final-content {
+    width: 90%;
+    max-width: 650px;
+    margin: 20px auto 50px;
+    padding-bottom: 30px;
+
+    animation: messageAppear 2s ease forwards;
+}
+
+.moon-message {
+    padding: 25px;
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow: 0 0 30px rgba(220, 225, 255, 0.12);
+}
+
+.moon-message p {
+    color: #fff0d5;
+    font-size: 19px;
+    line-height: 2.1;
+}
+
+.ending-message {
+    margin-top: 25px;
+    padding: 15px;
+
+    color: #ffd9e2;
+    font-size: 20px;
+    line-height: 1.9;
+
+    text-shadow: 0 0 12px rgba(255, 80, 130, 0.7);
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* نافذة الرسائل */
+
+.message-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    background: rgba(4, 5, 25, 0.8);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.message-box {
+    width: 90%;
+    max-width: 420px;
+    min-height: 230px;
+
+    padding: 35px 25px;
+    border-radius: 25px;
+
+    background: linear-gradient(145deg, #242052, #48305f);
+
+    box-shadow: 0 0 40px rgba(172, 147, 255, 0.3);
+}
+
+.message-star {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.message-box h2 {
+    margin-bottom: 20px;
+}
+
+.message-box p {
+    margin-bottom: 25px;
+    font-size: 17px;
+    line-height: 2;
+}
+
+/* الموبايل */
+
+@media (max-width: 600px) {
+
+    .sky-screen h2 {
+        font-size: 17px;
+    }
+
+    .scene-container {
+        height: 55vh;
+        min-height: 280px;
+    }
+
+    .star-symbol {
+        font-size: 30px;
+    }
+
+    .moon-message p {
+        font-size: 17px;
+    }
+
+    .ending-message {
+        font-size: 18px;
+    }
+
+}
